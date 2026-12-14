@@ -31,7 +31,7 @@
 
 ## Установка
 
-1. Перейдите в раздел [Releases](https://github.com/elomannor/L2MenuByBeadLaden/releases) и скачайте актуальную сборку **`L2MenuByBeadLaden` (v0.2.2)**.
+1. Перейдите в раздел [Releases](https://github.com/elomannor/L2MenuByBeadLaden/releases) и скачайте актуальную сборку **`L2MenuByBeadLaden`**.
 2. Распакуйте архив в любую удобную папку и запустите `L2MenuByBeadLaden.exe`.
 3. Нажмите **«+ Создать файл запуска»**, укажите путь к `l2.exe`, добавьте от 1 до 20 аккаунтов с нужной задержкой старта и сохраните сценарий.
 
