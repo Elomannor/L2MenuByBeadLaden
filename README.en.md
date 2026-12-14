@@ -29,7 +29,7 @@ Launch up to 20 clients via profiles, DPAPI password encryption, and multi-monit
 
 ## Installation
 
-1. Go to [Releases](https://github.com/elomannor/L2MenuByBeadLaden/releases) and download the latest **`L2MenuByBeadLaden` (v0.2.2)** build.
+1. Go to [Releases](https://github.com/elomannor/L2MenuByBeadLaden/releases) and download the latest **`L2MenuByBeadLaden`** build.
 2. Extract the archive to any convenient folder and run `L2MenuByBeadLaden.exe`.
 3. Click **"+ Create launch file"**, select the path to `l2.exe`, add 1 to 20 accounts with the desired launch delay, and save the profile.
 
