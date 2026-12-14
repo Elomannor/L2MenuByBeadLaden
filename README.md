@@ -1,5 +1,3 @@
-# L2MenuByBeadLaden
-
 <div align="center">
 
 <img src="assets/icon.png" width="96" height="96" alt="L2MenuByBeadLaden">
