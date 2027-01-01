@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L2MenuByBeadLaden v0.2.7 — Lineage 2 Interlude Launcher</title>
+  <meta name="description" content="L2MenuByBeadLaden v0.2.7 — многооконный лаунчер для Lineage 2 Interlude на Windows (.NET 8 WinForms): DPAPI-шифрование, сетка окон, автоперезапуск, горячие клавиши и статистика." />
+  <meta name="keywords" content="L2MenuByBeadLaden, Lineage 2, Interlude, лаунчер, мультиокно, BeadLaden, Elomannor" />
+  <meta property="og:title" content="L2MenuByBeadLaden v0.2.7" />
+  <meta property="og:description" content="Многооконный лаунчер для Lineage 2 Interlude на Windows." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0a12;
+      --panel: #141222;
+      --border: rgba(168, 85, 247, 0.28);
+      --text: #f3f0ff;
+      --muted: #a69ec4;
+      --accent: #8b5cf6;
+      --accent-2: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Segoe UI, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(139, 92, 246, 0.28), transparent 55%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; }
+    .top {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16); border: 1px solid var(--border);
+      font-size: 13px; color: #ddd6fe;
+    }
+    .langs { display: flex; gap: 6px; }
+    .langs button {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600;
+    }
+    .langs button.active { background: var(--accent); color: #fff; border-color: transparent; }
+    h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600;
+      border: 1px solid var(--border); color: var(--text); background: var(--panel);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .note {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; color: var(--muted); font-size: 14px;
+    }
+    footer { margin-top: 44px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+    a { color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="badge">L2MenuByBeadLaden • v0.2.7 • .NET 8 WinForms</div>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="ru" class="active">РУС</button>
+        <button data-lang="uk">УКР</button>
+        <button data-lang="en">ENG</button>
+      </div>
+    </div>
+
+    <h1 id="title">Многооконный лаунчер для Lineage 2 Interlude</h1>
+    <p class="lead" id="lead">
+      Запуск и раскладка окон по сценариям, шифрование учётных данных через Windows DPAPI, автоперезапуск при вылете, горячие клавиши и локальная PvP-статистика.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" id="dl" href="https://github.com/Elomannor/L2MenuByBeadLaden/releases/latest">Скачать с GitHub Releases</a>
+      <a class="btn" id="repo" href="https://github.com/Elomannor/L2MenuByBeadLaden">Репозиторий на GitHub</a>
+      <a class="btn" href="https://www.youtube.com/@BeadLadenL2" target="_blank" rel="noopener">BeadLaden L2 (YouTube)</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 id="f1t">Сценарии и раскладка</h3>
+        <p id="f1d">Раздельные окна, сортировка, обмен окнами местами, задержка запуска с отменой на карточке и выборочный запуск аккаунтов.</p>
+      </div>
+      <div class="card">
+        <h3 id="f2t">Автоматизация в клиенте</h3>
+        <p id="f2d">Автоперезапуск при вылете, отправка Alt+H / Alt+P / Alt+J после входа и сохранение настроек под каждый скрипт.</p>
+      </div>
+      <div class="card">
+        <h3 id="f3t">Безопасность и темы</h3>
+        <p id="f3d">Шифрование DPAPI, импорт/экспорт профилей, тёмная и светлая темы, акцентные цвета и локализация УКР / РУС / ENG.</p>
+      </div>
+    </div>
+
+    <div class="note" id="note">
+      Совет: для проверки целостности архива сверяйте релизные сборки на странице GitHub Releases. Поведение горячих клавиш может отличаться в зависимости от патча или сервера.
+    </div>
+
+    <footer>
+      <span>Автор: Elomannor (BeadLaden)</span>
+      <span>
+        <a href="./README.md">README</a> ·
+        <a href="./README.uk.md">README.uk</a> ·
+        <a href="./README.en.md">README.en</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      ru: {
+        title: "Многооконный лаунчер для Lineage 2 Interlude",
+        lead: "Запуск и раскладка окон по сценариям, шифрование учётных данных через Windows DPAPI, автоперезапуск при вылете, горячие клавиши и локальная PvP-статистика.",
+        dl: "Скачать с GitHub Releases",
+        repo: "Репозиторий на GitHub",
+        f1t: "Сценарии и раскладка",
+        f1d: "Раздельные окна, сортировка, обмен окнами местами, задержка запуска с отменой на карточке и выборочный запуск аккаунтов.",
+        f2t: "Автоматизация в клиенте",
+        f2d: "Автоперезапуск при вылете, отправка Alt+H / Alt+P / Alt+J после входа и сохранение настроек под каждый скрипт.",
+        f3t: "Безопасность и темы",
+        f3d: "Шифрование DPAPI, импорт/экспорт профилей, тёмная и светлая темы, акцентные цвета и локализация УКР / РУС / ENG.",
+        note: "Совет: сверяйте сборки на странице GitHub Releases. Поведение горячих клавиш может отличаться в зависимости от патча или сервера."
+      },
+      uk: {
+        title: "Багатовіконний лаунчер для Lineage 2 Interlude",
+        lead: "Запуск і розкладка вікон за сценаріями, шифрування облікових даних через Windows DPAPI, автоперезапуск при вильоті, гарячі клавіші та локальна PvP-статистика.",
+        dl: "Завантажити з GitHub Releases",
+        repo: "Репозиторій на GitHub",
+        f1t: "Сценарії та розкладка",
+        f1d: "Окремі вікна, сортування, обмін вікнами місцями, затримка запуску зі скасуванням на картці та вибірковий запуск акаунтів.",
+        f2t: "Автоматизація в клієнті",
+        f2d: "Автоперезапуск при вильоті, надсилання Alt+H / Alt+P / Alt+J після входу та збереження параметрів під кожен скрипт.",
+        f3t: "Безпека та теми",
+        f3d: "Шифрування DPAPI, імпорт/експорт профілів, темна й світла теми, акцентні кольори та локалізація УКР / РУС / ENG.",
+        note: "Порада: звіряйте збірки на сторінці GitHub Releases. Поведінка гарячих клавіш може відрізнятися залежно від патчу або сервера."
+      },
+      en: {
+        title: "Multi-Window Launcher for Lineage 2 Interlude",
+        lead: "Scripted window launching and layout, Windows DPAPI credential encryption, crash auto-relaunch, hotkeys, and local PvP statistics.",
+        dl: "Download from GitHub Releases",
+        repo: "GitHub Repository",
+        f1t: "Scenarios & Layout",
+        f1d: "Separate windows, sorting, window swapping, launch delay with per-card cancel, and selective account launching.",
+        f2t: "In-Client Automation",
+        f2d: "Crash auto-relaunch, Alt+H / Alt+P / Alt+J after login, and per-script saved launch options.",
+        f3t: "Security & Themes",
+        f3d: "DPAPI encryption, profile import/export, dark and light themes, accent colors, and UKR / RUS / ENG localization.",
+        note: "Tip: verify builds on GitHub Releases. Hotkey behavior may vary depending on the client patch or server."
+      }
+    };
+    const buttons = document.querySelectorAll(".langs button");
+    buttons.forEach(btn => btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      const d = i18n[lang];
+      document.documentElement.lang = lang;
+      buttons.forEach(b => b.classList.toggle("active", b === btn));
+      for (const [k, v] of Object.entries(d)) {
+        const el = document.getElementById(k);
+        if (el) el.textContent = v;
+      }
+    }));
+  </script>
+</body>
+</html>
